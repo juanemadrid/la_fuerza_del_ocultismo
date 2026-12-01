@@ -281,7 +281,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     Text(
                       user?.name.isNotEmpty == true
                           ? 'Bienvenido, ${user!.name}'
-                          : 'Bienvenido al portal',
+                          : user?.isAdminUser == true
+                              ? 'Bienvenido, Administrador'
+                              : 'Bienvenido al portal',
                       style: AppTextStyles.titleLarge,
                     ),
                     const SizedBox(height: 8),
@@ -300,9 +302,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       child: Text(
-                        active
-                            ? '✦  Activo · ${user!.daysRemaining} días restantes'
-                            : 'Plan Gratuito · Funciones básicas',
+                        user?.isAdminUser == true
+                            ? '✦  Administrador · Acceso total'
+                            : active
+                                ? '✦  Activo · ${user!.daysRemaining} días restantes'
+                                : 'Plan Gratuito · Funciones básicas',
                         style: TextStyle(
                           fontFamily: 'Inter',
                           color: active
@@ -496,7 +500,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     style: AppTextStyles.titleMedium),
                 const SizedBox(height: 6),
                 Text(
-                  user?.isMembershipActive == true
+                  user?.isAdminUser == true
+                      ? '✦  ADMINISTRADOR'
+                      : user?.isMembershipActive == true
                       ? '✦  ACTIVO · ${user!.daysRemaining} días'
                       : 'PORTAL PREMIUM',
                   style: AppTextStyles.labelGold,

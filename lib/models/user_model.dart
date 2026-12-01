@@ -41,8 +41,12 @@ class UserModel {
     this.freeTarotCardsUsed = 0,
   });
 
+  /// El administrador siempre tiene acceso total a la app.
+  bool get isAdminUser => role == 'admin';
+
   // Verifica si la membresía está activa en este momento
   bool get isMembershipActive {
+    if (isAdminUser) return true;
     if (!isSubscribed) return false;
     if (subscriptionExpiry == null) return false;
     return subscriptionExpiry!.isAfter(DateTime.now());
