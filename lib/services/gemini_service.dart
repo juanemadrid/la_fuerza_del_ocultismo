@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:http/http.dart' as http;
 import '../models/tarot_card_model.dart';
 import 'database_service.dart';
@@ -79,38 +80,15 @@ Instrucciones de Revelación (CRÍTICAS para mantener tu autoridad espiritual):
 ''';
     }
 
-    final url = Uri.parse(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey',
-    );
-
-    final response = await http
-        .post(
-          url,
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode({
-            'contents': [
-              {
-                'parts': [
-                  {'text': prompt}
-                ]
-              }
-            ]
-          }),
-        )
-        .timeout(const Duration(seconds: 35));
-
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-      try {
-        final text =
-            data['candidates'][0]['content']['parts'][0]['text'] as String;
-        return text.trim();
-      } catch (e) {
-        throw 'No se pudo descifrar la revelación del oráculo en este momento.';
-      }
-    } else {
-      throw 'CONEXION_ERROR';
-    }
+    return _generar(apiKey, {
+      'contents': [
+        {
+          'parts': [
+            {'text': prompt}
+          ]
+        }
+      ]
+    });
   }
 
   /// Envía una solicitud de conversación continua al Maestro
@@ -141,46 +119,94 @@ Instrucciones de Redacción (CRÍTICAS):
 5. Eres una IA: si te preguntan, explícalo con claridad. Nunca te presentes como una persona real.
 ''';
 
-    List<Map<String, dynamic>> contents = [];
-    for (var msg in historial) {
+    // Historial para Gemini: sin mensajes de error, empezando por el usuario
+    // y sin dos turnos seguidos del mismo rol (Gemini los rechaza).
+    final List<Map<String, dynamic>> contents = [];
+    for (final msg in historial) {
+      if (msg['error'] == '1') continue;
+      final role = msg['role'] == 'user' ? 'user' : 'model';
+      final text = msg['text'] ?? '';
+      if (contents.isEmpty && role == 'model') continue;
+      if (contents.isNotEmpty && contents.last['role'] == role) {
+        final parts = contents.last['parts'] as List;
+        parts[0] = {'text': '${(parts[0] as Map)['text']}\n\n$text'};
+        continue;
+      }
       contents.add({
-        'role': msg['role'] == 'user' ? 'user' : 'model',
+        'role': role,
         'parts': [
-          {'text': msg['text']}
+          {'text': text}
         ]
       });
     }
+    if (contents.isEmpty) throw 'CONEXION_ERROR';
 
-    final url = Uri.parse(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey',
-    );
-
-    final response = await http
-        .post(
-          url,
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode({
-            'contents': contents,
-            'systemInstruction': {
-              'parts': [
-                {'text': systemPrompt}
-              ]
-            }
-          }),
-        )
-        .timeout(const Duration(seconds: 35));
-
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-      try {
-        final text =
-            data['candidates'][0]['content']['parts'][0]['text'] as String;
-        return text.trim();
-      } catch (e) {
-        throw 'No se pudo recibir la revelación del Maestro.';
+    return _generar(apiKey, {
+      'contents': contents,
+      'systemInstruction': {
+        'parts': [
+          {'text': systemPrompt}
+        ]
       }
-    } else {
+    });
+  }
+
+  /// Modelos de Gemini en orden de preferencia. Google retira modelos viejos
+  /// cada cierto tiempo (gemini-2.5-flash dejó de responder): si uno ya no
+  /// existe (404), se prueba automáticamente el siguiente.
+  static const List<String> _modelos = [
+    'gemini-3.5-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-flash-latest',
+    'gemini-2.5-flash',
+  ];
+
+  Future<String> _generar(String apiKey, Map<String, dynamic> body) async {
+    for (final modelo in _modelos) {
+      final url = Uri.parse(
+        'https://generativelanguage.googleapis.com/v1beta/models/$modelo:generateContent?key=$apiKey',
+      );
+      final http.Response response;
+      try {
+        response = await http
+            .post(
+              url,
+              headers: {'Content-Type': 'application/json'},
+              body: jsonEncode(body),
+            )
+            .timeout(const Duration(seconds: 35));
+      } catch (e) {
+        debugPrint('Gemini ($modelo) sin conexión: $e');
+        throw 'CONEXION_ERROR';
+      }
+
+      if (response.statusCode == 200) {
+        try {
+          final data = jsonDecode(response.body);
+          final text =
+              data['candidates'][0]['content']['parts'][0]['text'] as String;
+          return text.trim();
+        } catch (e) {
+          throw 'No se pudo recibir la revelación en este momento.';
+        }
+      }
+
+      final resumen = response.body.length > 300
+          ? response.body.substring(0, 300)
+          : response.body;
+      debugPrint('Gemini ($modelo) respondió ${response.statusCode}: $resumen');
+
+      // Modelo retirado o inexistente: probar el siguiente
+      if (response.statusCode == 404) continue;
+      // Clave inválida, vencida o restringida
+      if (response.statusCode == 400 || response.statusCode == 403) {
+        if (response.body.contains('API_KEY') ||
+            response.body.contains('PERMISSION_DENIED')) {
+          throw 'CLAVE_INVALIDA';
+        }
+      }
       throw 'CONEXION_ERROR';
     }
+    throw 'CONEXION_ERROR';
   }
 }

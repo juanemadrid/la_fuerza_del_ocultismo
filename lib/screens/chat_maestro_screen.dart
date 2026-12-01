@@ -121,8 +121,12 @@ class _ChatMaestroScreenState extends State<ChatMaestroScreen>
         setState(() {
           _mensajes.add({
             'role': 'model',
-            'text':
-                'No pudimos obtener una respuesta. Revisa tu conexión e inténtalo de nuevo en un momento.',
+            'error': '1',
+            'text': e == 'CLAVE_INVALIDA'
+                ? 'El Maestro no está disponible en este momento. '
+                    'Estamos ajustando el servicio; inténtalo más tarde.'
+                : 'No pudimos obtener una respuesta. Revisa tu conexión e '
+                    'inténtalo de nuevo en un momento.',
           });
           _cargando = false;
         });
@@ -336,7 +340,7 @@ class _ChatMaestroScreenState extends State<ChatMaestroScreen>
                   ),
                 ),
                 // Respuestas de la IA: opción de reportarlas (Google Play)
-                if (isModel)
+                if (isModel && mensaje['error'] != '1')
                   Align(
                     alignment: Alignment.centerRight,
                     child: ReportAiContentButton(

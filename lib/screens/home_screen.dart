@@ -2149,6 +2149,7 @@ class _CartaDelDiaState extends State<_CartaDelDia>
             'Día de nuevos inicios. Da el salto de fe. El universo te sostiene.';
         int orden = 0;
         String? imageUrl;
+        String extendida = '';
 
         if (snapshot.hasData && snapshot.data!.isNotEmpty) {
           final databaseCards = snapshot.data!;
@@ -2157,6 +2158,7 @@ class _CartaDelDiaState extends State<_CartaDelDia>
           message = dbCard.significado;
           orden = dbCard.orden;
           imageUrl = dbCard.imageUrl;
+          extendida = dbCard.descripcionExtendida;
         } else {
           final carta = _cartas[dayOfYear % _cartas.length];
           name = carta['nombre'] as String;
@@ -2176,6 +2178,11 @@ class _CartaDelDiaState extends State<_CartaDelDia>
                 orden: orden,
                 imageUrl: imageUrl,
                 subtitle: 'CARTA DEL DÍA REVELADA',
+                descripcionExtendida: extendida,
+                lecturaCompleta: true,
+                onConsultarMaestro: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const ChatMaestroScreen()),
+                ),
               );
             }
           },
