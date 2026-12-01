@@ -252,6 +252,41 @@ class AuthService extends ChangeNotifier {
     await _auth.signOut();
   }
 
+  /// Resultado especial de [deleteAccount]: hay que volver a iniciar sesión.
+  static const String reauthRequired = 'REAUTH_REQUIRED';
+
+  /// Elimina la cuenta del usuario y sus datos (requisito de Google Play).
+  /// Devuelve null si salió bien, [reauthRequired] si Firebase exige un
+  /// inicio de sesión reciente, o un mensaje de error.
+  Future<String?> deleteAccount() async {
+    final user = _auth.currentUser;
+    if (user == null) return 'No hay una sesión activa.';
+
+    // Firebase solo permite borrar la cuenta si se inició sesión hace poco.
+    // Se comprueba ANTES de borrar los datos, para no dejar la cuenta a medias.
+    final lastSignIn = user.metadata.lastSignInTime;
+    if (lastSignIn == null ||
+        DateTime.now().difference(lastSignIn) > const Duration(minutes: 4)) {
+      return reauthRequired;
+    }
+
+    try {
+      await FirebaseFirestore.instance
+          .collection('user')
+          .doc(user.uid)
+          .delete();
+      await user.delete();
+      _userModel = null;
+      notifyListeners();
+      return null;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'requires-recent-login') return reauthRequired;
+      return _traducirErrorFirebase(e);
+    } catch (e) {
+      return 'No se pudo eliminar la cuenta: $e';
+    }
+  }
+
   Future<void> reloadCurrentUser() async {
     final user = _auth.currentUser;
     if (user == null) {

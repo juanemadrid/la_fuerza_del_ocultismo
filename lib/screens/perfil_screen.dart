@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../services/auth_service.dart';
 import '../services/database_service.dart';
 import '../theme/app_theme.dart';
+import 'login_screen.dart';
 
 class PerfilScreen extends StatefulWidget {
   const PerfilScreen({super.key});
@@ -291,6 +292,23 @@ class _PerfilScreenState extends State<PerfilScreen> {
                                 ),
                               ),
                       ),
+                      const SizedBox(height: 36),
+
+                      // Eliminar cuenta (requisito de Google Play)
+                      Center(
+                        child: TextButton.icon(
+                          onPressed: _isSaving ? null : _confirmarEliminarCuenta,
+                          icon: const Icon(Icons.delete_forever_rounded,
+                              color: Color(0xFFEF5350), size: 20),
+                          label: Text(
+                            'Eliminar mi cuenta',
+                            style: AppTextStyles.bodyMedium.copyWith(
+                              color: const Color(0xFFEF5350),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
                       const SizedBox(height: 30),
                     ],
                   ),
@@ -301,6 +319,82 @@ class _PerfilScreenState extends State<PerfilScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _confirmarEliminarCuenta() async {
+    final confirmado = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.bgCard,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(color: Color(0x66EF5350)),
+        ),
+        title: Text(
+          '¿Eliminar tu cuenta?',
+          style: AppTextStyles.titleLarge
+              .copyWith(color: const Color(0xFFEF5350)),
+        ),
+        content: Text(
+          'Se borrarán tu perfil, tu historial y tus datos de forma permanente. '
+          'Esta acción no se puede deshacer.\n\n'
+          'Si tienes una suscripción activa en Google Play, cancélala también '
+          'desde Google Play para que no se te siga cobrando.',
+          style: AppTextStyles.bodyMedium
+              .copyWith(color: AppColors.textPrimary),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text('Cancelar',
+                style: AppTextStyles.titleMedium
+                    .copyWith(color: AppColors.textMuted)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text('Eliminar definitivamente',
+                style: AppTextStyles.titleMedium.copyWith(
+                    color: const Color(0xFFEF5350),
+                    fontWeight: FontWeight.bold)),
+          ),
+        ],
+      ),
+    );
+    if (confirmado != true || !mounted) return;
+
+    setState(() => _isSaving = true);
+    final auth = Provider.of<AuthService>(context, listen: false);
+    final resultado = await auth.deleteAccount();
+    if (!mounted) return;
+    setState(() => _isSaving = false);
+
+    if (resultado == null) {
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => const LoginScreen()),
+        (route) => false,
+      );
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Tu cuenta fue eliminada.')),
+      );
+    } else if (resultado == AuthService.reauthRequired) {
+      await auth.signOut();
+      if (!mounted) return;
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => const LoginScreen()),
+        (route) => false,
+      );
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          duration: Duration(seconds: 6),
+          content: Text(
+              'Por seguridad, inicia sesión de nuevo y vuelve a Perfil → '
+              'Eliminar mi cuenta.'),
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(resultado)));
+    }
   }
 
   Widget _buildProfileField({

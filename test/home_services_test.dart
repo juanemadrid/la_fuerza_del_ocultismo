@@ -76,9 +76,11 @@ void main() {
     });
   }
 
+  // La rueda de servicios debe girar SIEMPRE (pedido del cliente): sin botón
+  // de pausa y sin detenerse. Cada recuadro debe abrir su pantalla.
   for (final width in [320.0, 390.0, 600.0]) {
     for (final scale in [1.0, 2.0]) {
-      testWidgets('Stable services at width $width and text scale $scale',
+      testWidgets('Rotating services at width $width and text scale $scale',
           (tester) async {
         tester.view.physicalSize = Size(width, 900);
         tester.view.devicePixelRatio = 1;
@@ -94,34 +96,28 @@ void main() {
                   body: MysticServicesCircle(user: null, onOpen: opened.add))),
         ));
         expect(tester.takeException(), isNull);
+
+        // Gira: la posición del recuadro de Tarot cambia con el tiempo.
         final before = tester.getCenter(find.text('TAROT'));
         await tester.pump(const Duration(seconds: 3));
-        expect(tester.getCenter(find.text('TAROT')), before);
+        expect(tester.getCenter(find.text('TAROT')), isNot(before));
+
+        // Ya no existe el botón de pausar el ambiente.
+        expect(find.text('Pausar ambiente'), findsNothing);
+
+        // Cada recuadro abre su pantalla aunque esté girando.
         for (final title in ['TAROT', 'HORÓSCOPO', 'LIMPIEZAS', 'RITUALES']) {
-          await tester.tap(find.text(title));
+          await tester.tap(find.text(title), warnIfMissed: false);
         }
         expect(opened.map((screen) => screen.runtimeType),
             [TarotScreen, HoroscopoScreen, LimpiezasScreen, RitualesScreen]);
-        await tester.tap(find.text('Pausar ambiente'));
-        await tester.pump();
-        expect(find.text('Activar ambiente'), findsOneWidget);
+
+        // Sigue animando (no se detiene sola).
         await tester.pump(const Duration(seconds: 1));
-        expect(tester.binding.hasScheduledFrame, isFalse);
+        expect(tester.binding.hasScheduledFrame, isTrue);
         expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
       });
     }
   }
-  testWidgets('Reduced motion does not schedule animation frames',
-      (tester) async {
-    await tester.pumpWidget(MaterialApp(
-      theme: AppTheme.dark,
-      home: MediaQuery(
-          data: const MediaQueryData(disableAnimations: true),
-          child:
-              Scaffold(body: MysticServicesCircle(user: null, onOpen: (_) {}))),
-    ));
-    await tester.pump(const Duration(seconds: 1));
-    expect(tester.binding.hasScheduledFrame, isFalse);
-    expect(tester.takeException(), isNull);
-  });
 }

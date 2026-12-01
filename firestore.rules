@@ -53,8 +53,9 @@ service cloud.firestore {
         )
       );
 
-      // Solo el admin puede eliminar usuarios
-      allow delete: if isAdmin();
+      // El usuario puede eliminar su propia cuenta (requisito de Google Play).
+      // El admin puede eliminar cualquier usuario.
+      allow delete: if isOwner(uid) || isAdmin();
     }
 
     // ─── CONTENIDO (Rituales, Limpiezas, PDFs) ────────────────────────────────
