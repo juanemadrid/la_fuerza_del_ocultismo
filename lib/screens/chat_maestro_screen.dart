@@ -5,6 +5,7 @@ import '../services/gemini_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/mystic_loader.dart';
 import '../services/audio_service.dart';
+import '../widgets/report_ai_content.dart';
 
 class ChatMaestroScreen extends StatefulWidget {
   const ChatMaestroScreen({super.key});
@@ -321,14 +322,29 @@ class _ChatMaestroScreenState extends State<ChatMaestroScreen>
                 end: Alignment.bottomRight,
               ),
             ),
-            child: Text(
-              mensaje['text'] ?? '',
-              style: TextStyle(
-                fontFamily: 'Inter',
-                color: isModel ? AppColors.gold : Colors.white,
-                fontSize: 13.5,
-                height: 1.5,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  mensaje['text'] ?? '',
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    color: isModel ? AppColors.gold : Colors.white,
+                    fontSize: 13.5,
+                    height: 1.5,
+                  ),
+                ),
+                // Respuestas de la IA: opción de reportarlas (Google Play)
+                if (isModel)
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: ReportAiContentButton(
+                      contenido: mensaje['text'] ?? '',
+                      origen: 'chat_maestro',
+                    ),
+                  ),
+              ],
             ),
           ),
         ),

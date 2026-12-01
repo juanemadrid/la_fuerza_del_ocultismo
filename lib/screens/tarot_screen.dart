@@ -13,6 +13,7 @@ import '../services/gemini_service.dart';
 import '../widgets/paywall_modal.dart';
 import '../widgets/mystic_loader.dart';
 import '../widgets/card_detail_dialog.dart';
+import '../widgets/report_ai_content.dart';
 
 class TarotScreen extends StatefulWidget {
   const TarotScreen({super.key});
@@ -316,7 +317,7 @@ class _TarotScreenState extends State<TarotScreen> {
         id: 'carta_30',
         nombre: 'Salud',
         significado: 'Bienestar físico, mental y espiritual, vitalidad y equilibrio orgánico.',
-        descripcionExtendida: 'Cuida tu cuerpo y tu mente. Representa una recuperación energética o estabilidad de salud.',
+        descripcionExtendida: 'Cuida tu bienestar y tu mente. Representa una recuperación de energía y estabilidad interior.',
         orden: 30,
       ),
       TarotCardModel(
@@ -1438,6 +1439,26 @@ class _AIInterpretationDialogState extends State<_AIInterpretationDialog> {
               ),
             ),
             const SizedBox(height: 10),
+            // Interpretación generada por IA: aviso y opción de reportarla
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Interpretación generada por IA, para reflexión y entretenimiento.',
+                    style: GoogleFonts.inter(
+                      color: Colors.white38,
+                      fontSize: 11,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                ),
+                if ((_resultado ?? '').isNotEmpty)
+                  ReportAiContentButton(
+                    contenido: _resultado!,
+                    origen: 'tarot',
+                  ),
+              ],
+            ),
           ],
         ),
       ),

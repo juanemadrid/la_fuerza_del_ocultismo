@@ -18,7 +18,7 @@ const _limpiezasMuestra = [
   },
   {
     'nombre': 'Limpieza Profunda de Espíritus',
-    'descripcion': 'Expulsa entidades y presencias negativas que afectan tu salud, trabajo y relaciones.',
+    'descripcion': 'Ritual tradicional para alejar energías negativas de tu trabajo, tu hogar y tus relaciones.',
     'duracion': '90 minutos',
     'categoria': 'Avanzada',
     'locked': true,

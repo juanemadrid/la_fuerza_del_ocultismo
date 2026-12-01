@@ -112,6 +112,17 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // ─── REPORTES DE CONTENIDO GENERADO POR IA (requisito de Google Play) ──
+    match /ai_reports/{reportId} {
+      // Cualquier usuario con sesión puede reportar, solo a su nombre.
+      allow create: if isAuth() &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.contenido is string &&
+        request.resource.data.contenido.size() <= 4000;
+      // Solo el admin los lee y gestiona.
+      allow read, update, delete: if isAdmin();
+    }
+
     // ─── BLOQUEAR TODO LO DEMÁS ───────────────────────────────────────────────
     match /{document=**} {
       allow read, write: if false;

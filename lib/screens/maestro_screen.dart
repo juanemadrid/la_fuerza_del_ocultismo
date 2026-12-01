@@ -138,7 +138,7 @@ class MaestroScreen extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'Espiritista · Tarotista · Sanador Energético',
+            'Espiritista · Tarotista · Guía Espiritual',
             style: GoogleFonts.inter(
               color: const Color(0xFFD4A017),
               fontSize: 13,
@@ -178,7 +178,7 @@ class MaestroScreen extends StatelessWidget {
               border: Border.all(color: const Color(0xFFD4A017).withOpacity(0.25)),
             ),
             child: Text(
-              'Con más de 15 años de experiencia en las ciencias ocultas, el Maestro Leyson ha guiado a cientos de personas en su camino espiritual. Su don para conectar con las energías universales le permite identificar bloqueos, realizar limpiezas profundas y ejecutar trabajos espirituales con resultados comprobados.\n\nEspecializado en espiritismo, tarot, limpiezas energéticas, rituales de amor, prosperidad y protección, el maestro ofrece un acompañamiento personalizado y confidencial a cada consultante.',
+              'Con más de 15 años de experiencia en las ciencias ocultas, el Maestro Leyson ha guiado a cientos de personas en su camino espiritual. Su don para conectar con las energías universales le permite identificar bloqueos, realizar limpiezas energéticas y acompañar trabajos espirituales según la tradición esotérica.\n\nEspecializado en espiritismo, tarot, limpiezas energéticas, rituales de amor, prosperidad y protección, el maestro ofrece un acompañamiento personalizado y confidencial a cada consultante.\n\nLos servicios espirituales son orientación y práctica de fe: no garantizan resultados ni reemplazan la atención médica, psicológica, legal o financiera.',
               style: GoogleFonts.inter(
                 color: Colors.white70,
                 fontSize: 13.5,
@@ -196,10 +196,10 @@ class MaestroScreen extends StatelessWidget {
     final especialidades = [
       {'icono': Icons.auto_awesome_rounded, 'nombre': 'Tarot', 'desc': 'Lecturas del pasado, presente y futuro', 'color': const Color(0xFF9C27B0)},
       {'icono': Icons.water_drop_rounded, 'nombre': 'Limpiezas', 'desc': 'Purificación energética profunda', 'color': const Color(0xFF1565C0)},
-      {'icono': Icons.auto_fix_high_rounded, 'nombre': 'Rituales', 'desc': 'Amor, dinero, trabajo y salud', 'color': const Color(0xFF6B2FA0)},
+      {'icono': Icons.auto_fix_high_rounded, 'nombre': 'Rituales', 'desc': 'Amor, prosperidad, trabajo y caminos', 'color': const Color(0xFF6B2FA0)},
       {'icono': Icons.shield_moon_rounded, 'nombre': 'Protección', 'desc': 'Escudo contra envidias y mal de ojo', 'color': const Color(0xFF8B0000)},
       {'icono': Icons.stars_rounded, 'nombre': 'Horóscopo', 'desc': 'Predicciones personalizadas', 'color': const Color(0xFFB8860B)},
-      {'icono': Icons.healing_rounded, 'nombre': 'Sanación', 'desc': 'Equilibrio del cuerpo y el alma', 'color': const Color(0xFF2E7D32)},
+      {'icono': Icons.spa_rounded, 'nombre': 'Armonía', 'desc': 'Equilibrio y paz interior', 'color': const Color(0xFF2E7D32)},
     ];
 
     return Padding(

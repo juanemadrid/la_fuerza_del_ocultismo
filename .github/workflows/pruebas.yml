@@ -27,7 +27,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Instalar Flutter
         uses: subosito/flutter-action@v2
@@ -78,19 +78,25 @@ jobs:
         if: always()
         shell: bash
         run: |
-          cp resultado.txt /tmp/resultado.txt
-          git config user.name "pruebas-automaticas"
-          git config user.email "actions@users.noreply.github.com"
-          git fetch origin ci-resultados || true
-          if git rev-parse --verify origin/ci-resultados >/dev/null 2>&1; then
-            git checkout -B ci-resultados origin/ci-resultados
+          set -e
+          cp resultado.txt /tmp/resultado.txt 2>/dev/null || echo "ESTADO: FALLO (no se genero resultado)" > /tmp/resultado.txt
+          git config --global user.name "pruebas-automaticas"
+          git config --global user.email "actions@users.noreply.github.com"
+          # Se trabaja en una carpeta aparte para no chocar con los archivos de la compilacion
+          rm -rf /tmp/ci && mkdir /tmp/ci && cd /tmp/ci
+          git init -q
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git fetch -q --depth 1 origin ci-resultados; then
+            git checkout -q -B ci-resultados FETCH_HEAD
           else
-            git checkout --orphan ci-resultados
-            git rm -rf . >/dev/null 2>&1 || true
+            git checkout -q --orphan ci-resultados
           fi
           mkdir -p resultados
           cp /tmp/resultado.txt "resultados/${GITHUB_SHA}.txt"
           cp /tmp/resultado.txt resultados/ultimo.txt
           git add resultados
-          git commit -m "Resultado de pruebas ${GITHUB_SHA}" || true
-          git push origin ci-resultados
+          git commit -q -m "Resultado de pruebas ${GITHUB_SHA}" || true
+          for intento in 1 2 3; do
+            if git push -q origin ci-resultados; then break; fi
+            git fetch -q --depth 1 origin ci-resultados && git rebase -q FETCH_HEAD || true
+          done
