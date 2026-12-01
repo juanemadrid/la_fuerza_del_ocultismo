@@ -109995,7 +109995,8 @@ $S:63}
 A.iO.prototype={}
 A.bT.prototype={}
 A.dx.prototype={
-gcU(){if(!this.e)return!1
+gcU(){if(this.d==="admin")return!0
+if(!this.e)return!1
 var s=this.r
 if(s==null)return!1
 return s.o7(new A.bv(Date.now(),0,!1))},
@@ -112544,28 +112545,33 @@ q.push(A.cy(s,s,B.Uf,s,s,new A.aJn(this,a),s,s,"Mi perfil"))
 return new A.aK(B.Rt,A.aA(q,B.n,B.m,B.k,0),s)},
 akR(a,b){var s,r,q,p,o,n=null,m=b==null,l=(m?n:b.gcU())===!0,k=A.a3(28),j=A.aI(B.l.aK(0.22),1),i=t.V,h=A.b([new A.aV(0,B.E,B.y.aK(0.2),B.pA,40)],i)
 i=A.a0(n,B.UN,B.i,n,n,new A.a4(n,n,A.aI(B.l.aK(0.5),1.5),n,A.b([new A.aV(2,B.E,B.y.aK(0.35),B.o,18)],i),B.a5M,B.a7),n,68,n,n,n,n,68)
-s=A.w((m?n:b.b.length!==0)===!0?"Bienvenido, "+b.b:"Bienvenido al portal",n,n,n,n,B.dJ,n,n,n)
+if((m?n:b.b.length!==0)===!0)s="Bienvenido, "+b.b
+else s=(m?n:b.d==="admin")===!0?"Bienvenido, Administrador":"Bienvenido al portal"
+s=A.w(s,n,n,n,n,B.dJ,n,n,n)
 r=A.a3(20)
-m=l?B.P_.aK(0.55):B.bU
-q=A.aI(l?B.ij.aK(0.4):B.fM,1)
-p=l?"\u2726  Activo \xb7 "+b.gjT()+" d\xedas restantes":"Plan Gratuito \xb7 Funciones b\xe1sicas"
+q=l?B.P_.aK(0.55):B.bU
+p=A.aI(l?B.ij.aK(0.4):B.fM,1)
+if((m?n:b.d==="admin")===!0)m="\u2726  Administrador \xb7 Acceso total"
+else m=l?"\u2726  Activo \xb7 "+b.gjT()+" d\xedas restantes":"Plan Gratuito \xb7 Funciones b\xe1sicas"
 o=t.p
-return A.a0(n,A.ag(A.b([A.aA(A.b([i,B.jy,A.bb(A.ag(A.b([s,B.aE,A.a0(n,A.w(p,n,n,n,n,A.cm(n,n,l?B.NO:B.ak,n,n,n,n,n,"Inter",n,n,11,n,n,B.aB,n,n,!0,n,n,n,n,n,n,n,n),n,n,n),B.i,n,n,new A.a4(m,n,q,r,n,n,B.t),n,n,n,B.o3,n,n,n)],o),B.H,B.m,B.k),1)],o),B.n,B.m,B.k,0),B.m_,A.w("Un momento para ti. Una nueva perspectiva.",n,n,n,n,B.hC.Ql(28,0.2),n,n,n),B.X,B.ah0,B.b3,A.aA(A.b([A.bb(A.li(B.Sp,B.y,B.h9,54,new A.aJo(this,a)),1),B.bO,A.bb(new A.uU(new A.aJp(this),B.Sq,B.y,54,n),1)],o),B.n,B.m,B.k,0)],o),B.H,B.m,B.k),B.i,n,n,new A.a4(n,n,j,k,h,B.wm,B.t),n,n,B.RC,B.kG,n,n,n)},
+return A.a0(n,A.ag(A.b([A.aA(A.b([i,B.jy,A.bb(A.ag(A.b([s,B.aE,A.a0(n,A.w(m,n,n,n,n,A.cm(n,n,l?B.NO:B.ak,n,n,n,n,n,"Inter",n,n,11,n,n,B.aB,n,n,!0,n,n,n,n,n,n,n,n),n,n,n),B.i,n,n,new A.a4(q,n,p,r,n,n,B.t),n,n,n,B.o3,n,n,n)],o),B.H,B.m,B.k),1)],o),B.n,B.m,B.k,0),B.m_,A.w("Un momento para ti. Una nueva perspectiva.",n,n,n,n,B.hC.Ql(28,0.2),n,n,n),B.X,B.ah0,B.b3,A.aA(A.b([A.bb(A.li(B.Sp,B.y,B.h9,54,new A.aJo(this,a)),1),B.bO,A.bb(new A.uU(new A.aJp(this),B.Sq,B.y,54,n),1)],o),B.n,B.m,B.k,0)],o),B.H,B.m,B.k),B.i,n,n,new A.a4(n,n,j,k,h,B.wm,B.t),n,n,B.RC,B.kG,n,n,n)},
 p7(a,b){var s=this.d.gS()
 if(s!=null)s.a5D()
 s=A.jx(b,t.z)
 A.aL(a,!1).f4(s)},
 au4(a,b){var s,r,q,p=this,o=null,n=A.a0(o,B.w_,B.i,o,o,new A.a4(o,o,A.aI(B.l.aK(0.55),1.5),o,A.b([new A.aV(0,B.E,B.y.aK(0.4),B.o,22)],t.V),B.a5O,B.a7),o,72,o,o,o,o,72),m=b==null,l=m?o:b.b
 l=A.w(l==null?"Invitado":l,o,o,o,o,B.bE,o,o,o)
-s=t.p
-l=A.a0(o,A.ag(A.b([n,B.cN,l,B.bh,A.w((m?o:b.gcU())===!0?"\u2726  ACTIVO \xb7 "+b.gjT()+" d\xedas":"PORTAL PREMIUM",o,o,o,o,B.hD,o,o,o)],s),B.n,B.m,B.k),B.i,o,o,B.K0,o,o,o,B.RN,o,o,1/0)
-n=A.b([new A.lK(B.oS,"Perfil",new A.aJ9(p,a),o),new A.lK(B.oT,"Hor\xf3scopo",new A.aJa(p,a),o),new A.lK(B.iG,"Tarot",new A.aJb(p,a),o),new A.lK(B.l6,"Limpiezas",new A.aJc(p,a),o),new A.lK(B.T7,"Rituales",new A.aJd(p,a),o),new A.lK(B.vK,"Chat con el Maestro",new A.aJe(p,a),o),new A.lK(B.TC,"El Maestro",new A.aJf(p,a),o)],s)
-if((m?o:b.d)==="admin")n.push(new A.lK(B.SW,"Administraci\xf3n",new A.aJg(p,a),o))
-n=A.bb(A.aZy(n,B.kC,o,!1),1)
+if((m?o:b.d==="admin")===!0)s="\u2726  ADMINISTRADOR"
+else s=(m?o:b.gcU())===!0?"\u2726  ACTIVO \xb7 "+b.gjT()+" d\xedas":"PORTAL PREMIUM"
+r=t.p
+s=A.a0(o,A.ag(A.b([n,B.cN,l,B.bh,A.w(s,o,o,o,o,B.hD,o,o,o)],r),B.n,B.m,B.k),B.i,o,o,B.K0,o,o,o,B.RN,o,o,1/0)
+l=A.b([new A.lK(B.oS,"Perfil",new A.aJ9(p,a),o),new A.lK(B.oT,"Hor\xf3scopo",new A.aJa(p,a),o),new A.lK(B.iG,"Tarot",new A.aJb(p,a),o),new A.lK(B.l6,"Limpiezas",new A.aJc(p,a),o),new A.lK(B.T7,"Rituales",new A.aJd(p,a),o),new A.lK(B.vK,"Chat con el Maestro",new A.aJe(p,a),o),new A.lK(B.TC,"El Maestro",new A.aJf(p,a),o)],r)
+if((m?o:b.d)==="admin")l.push(new A.lK(B.SW,"Administraci\xf3n",new A.aJg(p,a),o))
+n=A.bb(A.aZy(l,B.kC,o,!1),1)
 m=A.a3(14)
-r=A.aI(B.ke.aK(0.4),1)
+l=A.aI(B.ke.aK(0.4),1)
 q=B.ke.aK(0.07)
-return new A.TD(B.bU,A.ag(A.b([l,n,A.a0(o,A.dD(!1,B.N,!0,o,A.q7(!1,o,o,o,!0,o,o,!0,o,B.Uy,o,o,o,o,new A.aJh(a),!1,o,o,o,o,o,o,o,B.ahH,o,o,o),B.i,B.z,0,o,o,o,o,o,B.bp),B.i,o,o,new A.a4(q,o,r,m,o,o,B.t),o,o,B.uK,o,o,o,o)],s),B.n,B.m,B.k),o)}}
+return new A.TD(B.bU,A.ag(A.b([s,n,A.a0(o,A.dD(!1,B.N,!0,o,A.q7(!1,o,o,o,!0,o,o,!0,o,B.Uy,o,o,o,o,new A.aJh(a),!1,o,o,o,o,o,o,o,B.ahH,o,o,o),B.i,B.z,0,o,o,o,o,o,B.bp),B.i,o,o,new A.a4(q,o,l,m,o,o,B.t),o,o,B.uK,o,o,o,o)],r),B.n,B.m,B.k),o)}}
 A.aJr.prototype={
 $2(a,b){var s,r,q,p=null,o=this.a,n=this.b,m=o.akR(a,n)
 o.a.toString
