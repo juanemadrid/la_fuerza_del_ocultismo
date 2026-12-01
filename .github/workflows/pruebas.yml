@@ -1,0 +1,96 @@
+name: Pruebas automaticas
+
+# Se ejecuta cuando se suben cambios a la rama "desarrollo".
+# Revisa el codigo, corre las pruebas y compila web + Android,
+# SIN publicar nada. El resultado se guarda en la rama "ci-resultados".
+on:
+  push:
+    branches:
+      - desarrollo
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pruebas
+  cancel-in-progress: true
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Instalar Java (para Android)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Probar y compilar
+        shell: bash
+        run: |
+          set +e
+          LOG=resultado.txt
+          echo "COMMIT: ${GITHUB_SHA}" > $LOG
+          echo "MENSAJE: $(git log -1 --format=%s)" >> $LOG
+          echo "FECHA: $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> $LOG
+          paso () {
+            nombre="$1"; shift
+            echo "" >> $LOG
+            echo "##### $nombre" >> $LOG
+            "$@" >> paso.txt 2>&1
+            codigo=$?
+            # Guarda las ultimas 250 lineas de cada paso para no inflar el registro
+            tail -n 250 paso.txt >> $LOG
+            rm -f paso.txt
+            echo "RESULTADO $nombre: $codigo" >> $LOG
+            echo "$nombre=$codigo" >> resumen.txt
+          }
+          paso "flutter-version" flutter --version
+          paso "pub-get" flutter pub get
+          paso "analyze" flutter analyze --no-fatal-infos --no-fatal-warnings
+          paso "test" flutter test
+          paso "build-web" flutter build web --release --base-href /la_fuerza_del_ocultismo/
+          paso "build-apk" flutter build apk --release
+          echo "" >> $LOG
+          echo "===== RESUMEN =====" >> $LOG
+          cat resumen.txt >> $LOG
+          if grep -q "=[1-9]" resumen.txt; then echo "ESTADO: FALLO" >> $LOG; else echo "ESTADO: OK" >> $LOG; fi
+
+      - name: Guardar APK de prueba
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-prueba
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: ignore
+
+      - name: Publicar resultado en la rama ci-resultados
+        if: always()
+        shell: bash
+        run: |
+          cp resultado.txt /tmp/resultado.txt
+          git config user.name "pruebas-automaticas"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin ci-resultados || true
+          if git rev-parse --verify origin/ci-resultados >/dev/null 2>&1; then
+            git checkout -B ci-resultados origin/ci-resultados
+          else
+            git checkout --orphan ci-resultados
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          mkdir -p resultados
+          cp /tmp/resultado.txt "resultados/${GITHUB_SHA}.txt"
+          cp /tmp/resultado.txt resultados/ultimo.txt
+          git add resultados
+          git commit -m "Resultado de pruebas ${GITHUB_SHA}" || true
+          git push origin ci-resultados
