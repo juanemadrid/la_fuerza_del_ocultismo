@@ -33,7 +33,7 @@ class GeminiService {
   }) async {
     final apiKey = await resolverApiKey();
     if (apiKey == null || apiKey.isEmpty) {
-      throw 'CONEXION_ERROR';
+      throw 'CLAVE_INVALIDA';
     }
 
     String datosConsultante = '';
@@ -100,7 +100,7 @@ Instrucciones de Revelación (CRÍTICAS para mantener tu autoridad espiritual):
   }) async {
     final apiKey = await resolverApiKey();
     if (apiKey == null || apiKey.isEmpty) {
-      throw 'CONEXION_ERROR';
+      throw 'CLAVE_INVALIDA';
     }
 
     final systemPrompt = '''
@@ -155,8 +155,9 @@ Instrucciones de Redacción (CRÍTICAS):
   /// cada cierto tiempo (gemini-2.5-flash dejó de responder): si uno ya no
   /// existe (404), se prueba automáticamente el siguiente.
   static const List<String> _modelos = [
-    'gemini-3.5-flash',
+    // El más económico primero; si no está disponible, se prueba el siguiente.
     'gemini-3.5-flash-lite',
+    'gemini-3.5-flash',
     'gemini-flash-latest',
     'gemini-2.5-flash',
   ];
@@ -208,5 +209,63 @@ Instrucciones de Redacción (CRÍTICAS):
       throw 'CONEXION_ERROR';
     }
     throw 'CONEXION_ERROR';
+  }
+
+  /// Prueba la conexión con la IA y devuelve un mensaje claro para el admin.
+  /// Si [claveManual] viene, prueba esa clave (antes de guardarla).
+  Future<String> probarConexion({String? claveManual}) async {
+    final apiKey = (claveManual != null && claveManual.trim().isNotEmpty)
+        ? claveManual.trim()
+        : await resolverApiKey();
+    if (apiKey == null || apiKey.isEmpty) {
+      return '❌ No hay ninguna clave de IA guardada. Pega una clave de Google AI Studio y guarda.';
+    }
+    final body = {
+      'contents': [
+        {
+          'role': 'user',
+          'parts': [
+            {'text': 'Responde solo con la palabra: listo'}
+          ]
+        }
+      ]
+    };
+    final errores = <String>[];
+    for (final modelo in _modelos) {
+      try {
+        final r = await http
+            .post(
+              Uri.parse(
+                  'https://generativelanguage.googleapis.com/v1beta/models/$modelo:generateContent?key=$apiKey'),
+              headers: {'Content-Type': 'application/json'},
+              body: jsonEncode(body),
+            )
+            .timeout(const Duration(seconds: 30));
+        if (r.statusCode == 200) {
+          return '✅ La IA responde correctamente (modelo $modelo).';
+        }
+        String detalle = r.body;
+        try {
+          detalle = (jsonDecode(r.body)['error']['message'] ?? r.body).toString();
+        } catch (_) {}
+        if (detalle.length > 220) detalle = '${detalle.substring(0, 220)}…';
+        if (r.statusCode == 404) {
+          errores.add('$modelo no disponible');
+          continue;
+        }
+        if (r.statusCode == 429) {
+          return '❌ La clave se quedó sin cupo (límite de uso de Google). '
+              'Revisa la facturación o el plan en Google AI Studio.\n\nDetalle: $detalle';
+        }
+        if (r.statusCode == 400 || r.statusCode == 403) {
+          return '❌ Google rechazó la clave (código ${r.statusCode}). '
+              'Puede estar borrada, vencida o con restricciones que no incluyen este sitio.\n\nDetalle: $detalle';
+        }
+        return '❌ Error ${r.statusCode} de Google.\n\nDetalle: $detalle';
+      } catch (e) {
+        return '❌ No se pudo conectar con Google: $e';
+      }
+    }
+    return '❌ Ningún modelo respondió: ${errores.join(', ')}.';
   }
 }

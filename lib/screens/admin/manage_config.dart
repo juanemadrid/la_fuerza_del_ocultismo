@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../services/database_service.dart';
+import '../../services/gemini_service.dart';
 
 class ManageConfig extends StatefulWidget {
   const ManageConfig({super.key});
@@ -14,6 +15,10 @@ class _ManageConfigState extends State<ManageConfig> {
   final _whatsappController = TextEditingController();
   final _announcementController = TextEditingController();
   final _emailController = TextEditingController();
+  final _geminiController = TextEditingController();
+  bool _hayClaveGuardada = false;
+  bool _probando = false;
+  String? _resultadoPrueba;
 
   bool _maintenanceMode = false;
   bool _loading = true;
@@ -30,6 +35,7 @@ class _ManageConfigState extends State<ManageConfig> {
     _whatsappController.dispose();
     _announcementController.dispose();
     _emailController.dispose();
+    _geminiController.dispose();
     super.dispose();
   }
 
@@ -43,6 +49,8 @@ class _ManageConfigState extends State<ManageConfig> {
       _announcementController.text = appConfig['announcement'] ?? '';
       _emailController.text = appConfig['contactEmail'] ?? '';
       _maintenanceMode = appConfig['maintenanceMode'] ?? false;
+      _hayClaveGuardada =
+          (appConfig['geminiApiKey'] ?? '').toString().trim().isNotEmpty;
     } catch (e) {
       // ignore load errors, fields stay empty
     } finally {
@@ -58,7 +66,14 @@ class _ManageConfigState extends State<ManageConfig> {
         'announcement': _announcementController.text.trim(),
         'maintenanceMode': _maintenanceMode,
         'contactEmail': _emailController.text.trim(),
+        // La clave solo se cambia si se escribió una nueva
+        if (_geminiController.text.trim().isNotEmpty)
+          'geminiApiKey': _geminiController.text.trim(),
       });
+      if (_geminiController.text.trim().isNotEmpty) {
+        _geminiController.clear();
+        _hayClaveGuardada = true;
+      }
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -136,6 +151,99 @@ class _ManageConfigState extends State<ManageConfig> {
                             icon: Icons.email_outlined,
                             keyboardType: TextInputType.emailAddress,
                           ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    // ── Inteligencia artificial ───────────────────────────
+                    _sectionTitle('INTELIGENCIA ARTIFICIAL (MAESTRO)',
+                        Icons.auto_awesome_outlined),
+                    const SizedBox(height: 12),
+                    _buildCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _hayClaveGuardada
+                                ? '✅ Hay una clave guardada. Escribe una nueva solo si quieres reemplazarla.'
+                                : '⚠️ No hay clave guardada: el chat del Maestro y la interpretación del tarot no funcionarán.',
+                            style: TextStyle(
+                              color: _hayClaveGuardada
+                                  ? Colors.greenAccent
+                                  : Colors.orangeAccent,
+                              fontSize: 12.5,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          TextField(
+                            controller: _geminiController,
+                            obscureText: true,
+                            style: const TextStyle(color: Colors.white),
+                            decoration: const InputDecoration(
+                              labelText: 'Nueva clave de Gemini (Google AI Studio)',
+                              hintText: 'AIza...',
+                              labelStyle:
+                                  TextStyle(color: Colors.white54, fontSize: 13),
+                              hintStyle:
+                                  TextStyle(color: Colors.white24, fontSize: 13),
+                              prefixIcon: Icon(Icons.key_rounded,
+                                  color: Color(0xFFB71C1C), size: 20),
+                              enabledBorder: OutlineInputBorder(
+                                borderSide: BorderSide(color: Colors.white12),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderSide:
+                                    BorderSide(color: Color(0xFFB71C1C)),
+                              ),
+                              filled: true,
+                              fillColor: Color(0xFF111111),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            width: double.infinity,
+                            child: OutlinedButton.icon(
+                              onPressed: _probando
+                                  ? null
+                                  : () async {
+                                      setState(() {
+                                        _probando = true;
+                                        _resultadoPrueba = null;
+                                      });
+                                      final r = await GeminiService()
+                                          .probarConexion(
+                                              claveManual:
+                                                  _geminiController.text);
+                                      if (!mounted) return;
+                                      setState(() {
+                                        _probando = false;
+                                        _resultadoPrueba = r;
+                                      });
+                                    },
+                              icon: _probando
+                                  ? const SizedBox(
+                                      width: 16,
+                                      height: 16,
+                                      child: CircularProgressIndicator(
+                                          strokeWidth: 2))
+                                  : const Icon(Icons.bolt_rounded,
+                                      color: Colors.amber),
+                              label: Text(
+                                _probando ? 'Probando...' : 'PROBAR IA',
+                                style: const TextStyle(color: Colors.amber),
+                              ),
+                            ),
+                          ),
+                          if (_resultadoPrueba != null) ...[
+                            const SizedBox(height: 10),
+                            SelectableText(
+                              _resultadoPrueba!,
+                              style: const TextStyle(
+                                  color: Colors.white70, fontSize: 12.5),
+                            ),
+                          ],
                         ],
                       ),
                     ),
