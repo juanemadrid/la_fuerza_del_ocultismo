@@ -1,6 +1,6 @@
-COMMIT: cb0c08b32a521f2a28e9fd0f95fe2f48a1383dc1
-MENSAJE: Agregar pruebas automaticas en GitHub
-FECHA: 2026-12-01T15:16:05Z
+COMMIT: 8623db4ba0967736d1f710b8d55facf162299a4a
+MENSAJE: Boton para reportar contenido de IA, quitar promesas de salud y resultados, arreglar resultado de pruebas
+FECHA: 2026-12-01T15:59:37Z
 
 ##### flutter-version
 Flutter 3.50.1 • channel stable • https://github.com/flutter/flutter.git
@@ -107,6 +107,13 @@ Upgrading analysis_options.yaml to exclude build and platform directories.
 RESULTADO pub-get: 0
 
 ##### analyze
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/admin/manage_users.dart:344:36 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/admin/manage_users.dart:382:59 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/admin/manage_users.dart:383:29 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/admin/manage_users.dart:388:52 • deprecated_member_use
+   info • 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/admin/manage_users.dart:448:23 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/admin/manage_users.dart:468:42 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/admin/manage_users.dart:469:40 • deprecated_member_use
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/admin/manage_users.dart:472:44 • deprecated_member_use
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/admin/manage_users.dart:473:42 • deprecated_member_use
    info • 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/admin/manage_users.dart:722:19 • deprecated_member_use
@@ -207,11 +214,12 @@ warning • Unused import: '../utils/google_popup_helper.dart'. Try removing the
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/pending_approval_screen.dart:224:54 • deprecated_member_use
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/pending_approval_screen.dart:241:44 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/perfil_screen.dart:1:1 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/perfil_screen.dart:148:51 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/perfil_screen.dart:186:57 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/perfil_screen.dart:191:62 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/perfil_screen.dart:338:37 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/perfil_screen.dart:364:46 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/perfil_screen.dart:149:51 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/perfil_screen.dart:187:57 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/perfil_screen.dart:192:62 • deprecated_member_use
+  error • The getter 'bgCard' isn't defined for the type 'AppColors'. Try importing the library that defines 'bgCard', correcting the name to the name of an existing getter, or defining a getter or field named 'bgCard' • lib/screens/perfil_screen.dart:328:36 • undefined_getter
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/perfil_screen.dart:432:37 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/perfil_screen.dart:458:46 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/register_screen.dart:2:1 • deprecated_member_use
 warning • Unused import: '../utils/google_popup_helper.dart'. Try removing the import directive • lib/screens/register_screen.dart:9:8 • unused_import
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/register_screen.dart:177:41 • deprecated_member_use
@@ -232,25 +240,13 @@ warning • Unused import: '../utils/google_popup_helper.dart'. Try removing the
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/rituales_screen.dart:434:50 • deprecated_member_use
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/rituales_screen.dart:457:59 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:1:1 • deprecated_member_use
+warning • Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive • lib/screens/select_plan_screen.dart:2:8 • unused_import
+warning • Unused import: '../theme/app_theme.dart'. Try removing the import directive • lib/screens/select_plan_screen.dart:8:8 • unused_import
 warning • Unused import: '../widgets/mysterious_page_route.dart'. Try removing the import directive • lib/screens/select_plan_screen.dart:9:8 • unused_import
-warning • Unused import: 'pending_approval_screen.dart'. Try removing the import directive • lib/screens/select_plan_screen.dart:11:8 • unused_import
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:165:59 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:166:40 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:409:34 • deprecated_member_use
-   info • 'WillPopScope' is deprecated and shouldn't be used. Use PopScope instead. The Android predictive back feature will not work with WillPopScope. This feature was deprecated after v3.12.0-1.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:412:16 • deprecated_member_use
-   info • 'WillPopScope.new' is deprecated and shouldn't be used. Use PopScope instead. The Android predictive back feature will not work with WillPopScope. This feature was deprecated after v3.12.0-1.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:412:16 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:428:46 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:441:43 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:541:41 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:697:50 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:700:38 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:731:39 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:733:58 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:798:61 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:802:33 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:806:56 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:851:41 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:856:52 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:163:59 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:164:40 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:311:41 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/select_plan_screen.dart:316:52 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/splash_screen.dart:2:1 • deprecated_member_use
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/splash_screen.dart:288:55 • deprecated_member_use
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/splash_screen.dart:379:53 • deprecated_member_use
@@ -272,43 +268,43 @@ warning • Unused import: 'pending_approval_screen.dart'. Try removing the impo
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/splash_screen.dart:820:37 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:2:1 • deprecated_member_use
 warning • Unused import: 'package:url_launcher/url_launcher.dart'. Try removing the import directive • lib/screens/tarot_screen.dart:11:8 • unused_import
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:505:44 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:542:38 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:543:41 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:547:40 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:548:43 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:629:46 • deprecated_member_use
-   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • lib/screens/tarot_screen.dart:684:33 • curly_braces_in_flow_control_structures
-   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • lib/screens/tarot_screen.dart:685:38 • curly_braces_in_flow_control_structures
-   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • lib/screens/tarot_screen.dart:686:22 • curly_braces_in_flow_control_structures
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:789:34 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:862:29 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:506:44 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:543:38 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:544:41 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:548:40 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:549:43 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:630:46 • deprecated_member_use
+   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • lib/screens/tarot_screen.dart:685:33 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • lib/screens/tarot_screen.dart:686:38 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • lib/screens/tarot_screen.dart:687:22 • curly_braces_in_flow_control_structures
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:790:34 • deprecated_member_use
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:863:29 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:870:41 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:876:36 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:892:35 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:919:49 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:935:45 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1077:46 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1080:38 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1097:45 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1107:50 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1112:50 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1117:50 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1122:50 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1134:41 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:864:29 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:871:41 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:877:36 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:893:35 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:920:49 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:936:45 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1078:46 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1081:38 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1098:45 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1108:50 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1113:50 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1118:50 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1123:50 • deprecated_member_use
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1135:41 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1139:45 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1142:48 • deprecated_member_use
-   info • Use 'const' for final variables initialized to a constant value. Try replacing 'final' with 'const' • lib/screens/tarot_screen.dart:1168:5 • prefer_const_declarations
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1136:41 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1140:45 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1143:48 • deprecated_member_use
    info • Use 'const' for final variables initialized to a constant value. Try replacing 'final' with 'const' • lib/screens/tarot_screen.dart:1169:5 • prefer_const_declarations
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1176:50 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1179:38 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1295:35 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1300:40 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1336:62 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1402:44 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1404:63 • deprecated_member_use
+   info • Use 'const' for final variables initialized to a constant value. Try replacing 'final' with 'const' • lib/screens/tarot_screen.dart:1170:5 • prefer_const_declarations
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1177:50 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1180:38 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1296:35 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1301:40 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1337:62 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1403:44 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/screens/tarot_screen.dart:1405:63 • deprecated_member_use
    info • Don't invoke 'print' in production code. Try using a logging framework • lib/services/audio_service.dart:24:7 • avoid_print
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/services/auth_service.dart:3:1 • deprecated_member_use
    info • The imported package 'path' isn't a dependency of the importing package. Try adding a dependency for 'path' in the 'pubspec.yaml' file • lib/services/storage_service.dart:3:8 • depend_on_referenced_packages
@@ -342,6 +338,10 @@ warning • Unused import: 'package:url_launcher/url_launcher.dart'. Try removin
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/widgets/paywall_modal.dart:91:49 • deprecated_member_use
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/widgets/paywall_modal.dart:96:51 • deprecated_member_use
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/widgets/paywall_modal.dart:126:54 • deprecated_member_use
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/widgets/report_ai_content.dart:3:1 • deprecated_member_use
+   info • 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/widgets/report_ai_content.dart:92:21 • deprecated_member_use
+   info • 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/widgets/report_ai_content.dart:93:21 • deprecated_member_use
+   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/widgets/report_ai_content.dart:140:49 • use_build_context_synchronously
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/widgets/responsive_container.dart:1:1 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/widgets/ritual_smoke.dart:2:1 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/home_services_test.dart:9:1 • deprecated_member_use
@@ -356,8 +356,8 @@ warning • Unused import: 'dart:typed_data'. Try removing the import directive 
    info • Don't invoke 'print' in production code. Try using a logging framework • tool/generate_icon.dart:23:3 • avoid_print
    info • Don't invoke 'print' in production code. Try using a logging framework • tool/generate_icon.dart:24:3 • avoid_print
 
-356 issues found. (ran in 6.4s)
-RESULTADO analyze: 0
+349 issues found. (ran in 6.4s)
+RESULTADO analyze: 1
 
 ##### test
 
@@ -369,221 +369,70 @@ RESULTADO analyze: 0
 ✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/auth_service_test.dart: Auth Model and Access Role Tests Standard user default state
 ✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/database_service_test.dart: DatabaseService Singleton and Cache Tests DatabaseService should be a singleton instance
 ✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/database_service_test.dart: DatabaseService Singleton and Cache Tests clearCache resets cached items
-✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart: Home layout at width 320.0
-✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart: Home layout at width 390.0
-✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart: Home layout at width 1240.0
+lib/screens/perfil_screen.dart:328:36: Error: Member not found: 'bgCard'.
+        backgroundColor: AppColors.bgCard,
+                                   ^^^^^^
 ::endgroup::
-::group::❌ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart: Stable services at width 320.0 and text scale 1.0 (failed)
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: Offset:<Offset(69.1, 346.8)>
-  Actual: Offset:<Offset(123.9, 303.8)>
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart:99:9)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart line 99
-The test description was:
-  Stable services at width 320.0 and text scale 1.0
-════════════════════════════════════════════════════════════════════════════════════════════════════
-Test failed. See exception logs above.
-The test description was: Stable services at width 320.0 and text scale 1.0
-
-::endgroup::
-::group::❌ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart: Stable services at width 320.0 and text scale 2.0 (failed)
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: Offset:<Offset(93.9, 308.0)>
-  Actual: Offset:<Offset(148.6, 255.0)>
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart:99:9)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart line 99
-The test description was:
-  Stable services at width 320.0 and text scale 2.0
-════════════════════════════════════════════════════════════════════════════════════════════════════
-Test failed. See exception logs above.
-The test description was: Stable services at width 320.0 and text scale 2.0
-
-::endgroup::
-::group::❌ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart: Stable services at width 390.0 and text scale 1.0 (failed)
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: Offset:<Offset(75.3, 346.8)>
-  Actual: Offset:<Offset(142.5, 303.8)>
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart:99:9)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart line 99
-The test description was:
-  Stable services at width 390.0 and text scale 1.0
-════════════════════════════════════════════════════════════════════════════════════════════════════
-Test failed. See exception logs above.
-The test description was: Stable services at width 390.0 and text scale 1.0
-
-::endgroup::
-::group::❌ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart: Stable services at width 390.0 and text scale 2.0 (failed)
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: Offset:<Offset(100.0, 308.0)>
-  Actual: Offset:<Offset(167.3, 255.0)>
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart:99:9)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart line 99
-The test description was:
-  Stable services at width 390.0 and text scale 2.0
-════════════════════════════════════════════════════════════════════════════════════════════════════
-Test failed. See exception logs above.
-The test description was: Stable services at width 390.0 and text scale 2.0
-
-::endgroup::
-::group::❌ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart: Stable services at width 600.0 and text scale 1.0 (failed)
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: Offset:<Offset(99.6, 360.8)>
-  Actual: Offset:<Offset(216.2, 317.8)>
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart:99:9)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart line 99
-The test description was:
-  Stable services at width 600.0 and text scale 1.0
-════════════════════════════════════════════════════════════════════════════════════════════════════
-Test failed. See exception logs above.
-The test description was: Stable services at width 600.0 and text scale 1.0
-
-::endgroup::
-::group::❌ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart: Stable services at width 600.0 and text scale 2.0 (failed)
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: Offset:<Offset(124.3, 308.0)>
-  Actual: Offset:<Offset(241.0, 255.0)>
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart:99:9)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart line 99
-The test description was:
-  Stable services at width 600.0 and text scale 2.0
-════════════════════════════════════════════════════════════════════════════════════════════════════
-Test failed. See exception logs above.
-The test description was: Stable services at width 600.0 and text scale 2.0
-
-::endgroup::
-::group::❌ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart: Reduced motion does not schedule animation frames (failed)
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: false
-  Actual: <true>
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart:124:5)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart line 124
-The test description was:
-  Reduced motion does not schedule animation frames
-════════════════════════════════════════════════════════════════════════════════════════════════════
-Test failed. See exception logs above.
-The test description was: Reduced motion does not schedule animation frames
+::group::❌ loading /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart (failed)
+Failed to load "/home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart":
+Compilation failed for testPath=/home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart: lib/screens/perfil_screen.dart:328:36: Error: Member not found: 'bgCard'.
+        backgroundColor: AppColors.bgCard,
+                                   ^^^^^^
+.
 
 ::endgroup::
 
-::error::10 tests passed, 7 failed.
+::error::7 tests passed, 1 failed.
 RESULTADO test: 1
 
 ##### build-web
 Compiling lib/main.dart for the Web...                          
+lib/screens/perfil_screen.dart:328:36:
+Error: Member not found: 'bgCard'.
+        backgroundColor: AppColors.bgCard,
+                                   ^^^^^^
+Error: Compilation failed.
 Wasm dry run succeeded. Consider building and testing your application with the `--wasm` flag. See docs for more info: https://docs.flutter.dev/platform-integration/web/wasm
 Use --no-wasm-dry-run to disable these warnings.
-Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 844 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
-Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 17684 bytes (98.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
-Compiling lib/main.dart for the Web...                             34.5s
-✓ Built build/web
-RESULTADO build-web: 0
+Target dart2js failed: Error: Failed to compile application for the Web.
+Compiling lib/main.dart for the Web...                             29.9s
+Error: Failed to compile application for the Web.
+RESULTADO build-web: 1
 
 ##### build-apk
 Running Gradle task 'assembleRelease'...                        
 
 FAILURE: Build failed with an exception.
 
+* Where:
+Build file '/home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/android/app/build.gradle.kts' line: 1
+
 * What went wrong:
-Value 'C:\src\jdk\jdk-17.0.19+10' given for org.gradle.java.home Gradle property is invalid (Java home supplied is invalid)
+An exception occurred applying plugin request [id: 'dev.flutter.flutter-gradle-plugin']
+> Failed to apply plugin 'dev.flutter.flutter-gradle-plugin'.
+   > Error: Your project's Gradle version (8.14.0) is lower than Flutter's minimum supported version of 9.3.1. Please upgrade your Gradle version. 
+     Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+     Potential fix: Your project's gradle version is typically defined in the gradle wrapper file. By default, this can be found at /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/android/gradle/wrapper/gradle-wrapper.properties. 
+     For more information, see https://docs.gradle.org/current/userguide/gradle_wrapper.html.
+
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
 > Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
-Running Gradle task 'assembleRelease'...                            7.9s
+
+BUILD FAILED in 1m 21s
+Running Gradle task 'assembleRelease'...                           82.8s
 Gradle task assembleRelease failed with exit code 1
 RESULTADO build-apk: 1
 
 ===== RESUMEN =====
 flutter-version=0
 pub-get=0
-analyze=0
+analyze=1
 test=1
-build-web=0
+build-web=1
 build-apk=1
 ESTADO: FALLO
