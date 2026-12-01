@@ -1,6 +1,6 @@
-COMMIT: b7808329378585daefd49e143b320dc7522e630b
-MENSAJE: Arreglar chat con el Maestro (modelo de Gemini retirado) y lectura completa de la carta del dia
-FECHA: 2026-12-01T17:10:19Z
+COMMIT: dce0d732ab9a41dbedc587ef5d676e48eeee7fb5
+MENSAJE: Panel admin: campo para la clave de Gemini y boton Probar IA; modelo mas economico primero
+FECHA: 2026-12-01T17:34:47Z
 
 ##### flutter-version
 Flutter 3.50.1 • channel stable • https://github.com/flutter/flutter.git
@@ -356,7 +356,7 @@ warning • Unused import: 'dart:typed_data'. Try removing the import directive 
    info • Don't invoke 'print' in production code. Try using a logging framework • tool/generate_icon.dart:23:3 • avoid_print
    info • Don't invoke 'print' in production code. Try using a logging framework • tool/generate_icon.dart:24:3 • avoid_print
 
-353 issues found. (ran in 5.7s)
+353 issues found. (ran in 7.9s)
 RESULTADO analyze: 0
 
 ##### test
@@ -364,9 +364,9 @@ RESULTADO analyze: 0
 ::group::✅ Passing tests
 ✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/widget_test.dart: Model Serialization & Integrity Tests UserModel serialization and deserialization
 ✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/widget_test.dart: Model Serialization & Integrity Tests PlanModel serialization and properties
+✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/widget_test.dart: Model Serialization & Integrity Tests TarotCardModel properties and fallback
 ✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/auth_service_test.dart: Auth Model and Access Role Tests Admin role verification logic
 ✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/auth_service_test.dart: Auth Model and Access Role Tests Standard user default state
-✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/widget_test.dart: Model Serialization & Integrity Tests TarotCardModel properties and fallback
 ✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/database_service_test.dart: DatabaseService Singleton and Cache Tests DatabaseService should be a singleton instance
 ✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/database_service_test.dart: DatabaseService Singleton and Cache Tests clearCache resets cached items
 ✅ /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/test/home_services_test.dart: Home layout at width 320.0
@@ -388,8 +388,8 @@ Compiling lib/main.dart for the Web...
 Wasm dry run succeeded. Consider building and testing your application with the `--wasm` flag. See docs for more info: https://docs.flutter.dev/platform-integration/web/wasm
 Use --no-wasm-dry-run to disable these warnings.
 Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 844 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
-Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 18040 bytes (98.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
-Compiling lib/main.dart for the Web...                             32.0s
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 18272 bytes (98.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Compiling lib/main.dart for the Web...                             43.0s
 ✓ Built build/web
 RESULTADO build-web: 0
 
@@ -497,9 +497,9 @@ warning: [options] source value 8 is obsolete and will be removed in a future re
 warning: [options] target value 8 is obsolete and will be removed in a future release
 warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
 3 warnings
-Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 18080 bytes (98.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
 Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 844 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
-Caught exception: Already watching path: /home/runner/work/la_fuerza_del_ocultismo/la_fuerza_del_ocultismo/android
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 18316 bytes (98.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Caught exception: Already watching path: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter/packages/flutter_tools/gradle
 Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
 License for package CMake 3.22.1 accepted.
 Preparing "Install CMake 3.22.1 v.3.22.1".
@@ -507,7 +507,7 @@ Preparing "Install CMake 3.22.1 v.3.22.1".
 Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
 "Install CMake 3.22.1 v.3.22.1" complete.
 "Install CMake 3.22.1 v.3.22.1" finished.
-Running Gradle task 'assembleRelease'...                          331.0s
+Running Gradle task 'assembleRelease'...                          444.6s
 ✓ Built build/app/outputs/flutter-apk/app-release.apk (111.0MB)
 RESULTADO build-apk: 0
 
